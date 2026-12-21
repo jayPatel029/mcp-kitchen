@@ -6,17 +6,18 @@ Overwrite this file at every pause. Hard limit: 30 lines. History is in Git, not
 Written: 2026-12-21 | Branch: dev
 
 ## Where we are
-M0 Skeleton is ready for review. `/health` returns ok. Frontend serves on Vite.
-`make check` passes. No commerce, MCP, or agent code yet.
+M1 is ready for review. Eval token and add-to-cart guardrails work on SQLite.
+Catalogue seeds from local dataset ids. Neon project is not created.
 
 ## Next
-1. Wait for the owner to review M0. Start M1 only after `continue`.
+1. Owner reviews M1. Create Neon only if the owner approves.
+2. Start M2 only after `continue`.
 
 ## Decided
-- FastAPI + MCP Python SDK, React + Vite, Neon, Groq then Gemini.
-- Dataset off Git. No licence. Hosts: Render and Cloudflare Pages.
+- Diet mapping and allergen checks live in code.
+- Tests use SQLite. Production DB remains Neon.
 
 ## Rules to remember
-- Fake model while building. Live LLM calls need owner approval.
-- Do not push, deploy, or create accounts.
-- Do not start M1 until the owner says continue.
+- Do not create Neon, push, or deploy without approval.
+- Do not commit `.env` or the dataset.
+- No AI co-author lines.

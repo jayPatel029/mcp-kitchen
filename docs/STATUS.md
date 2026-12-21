@@ -3,14 +3,14 @@
 Last updated: 2026-12-21
 
 ## Now
-M0 Skeleton is ready for review. Empty backend and frontend run. `make check` passes. M1 has not started.
+M1 Guardrails is ready for review. Eval tokens work. Add-to-cart rejects diet and allergen traps. Neon is not created yet.
 
 ## Milestones
 
 | # | Name | State |
 |---|---|---|
-| M0 | Skeleton | ready for review |
-| M1 | Guardrails | pending |
+| M0 | Skeleton | approved |
+| M1 | Guardrails | ready for review |
 | M2 | Commerce | pending |
 | M3 | MCP | pending |
 | M4 | Genie agent | pending |
@@ -24,4 +24,4 @@ States: pending / in progress / ready for review / approved / blocked.
 
 | Decision | Needed by |
 |---|---|
-| None | |
+| Create a Neon project for this app? | before Neon seed |

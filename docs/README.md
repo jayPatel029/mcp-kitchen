@@ -9,6 +9,8 @@
 | [milestones/](milestones/) | One work order per milestone. |
 | [THREAT_MODEL.md](THREAT_MODEL.md) | Threats, controls, tests. |
 | [walkthroughs/README.md](walkthroughs/README.md) | Security-critical walkthrough notes. |
+| [walkthroughs/auth-eval-token.md](walkthroughs/auth-eval-token.md) | Eval token notes. |
+| [walkthroughs/diet-allergen.md](walkthroughs/diet-allergen.md) | Diet and allergen notes. |
 | [EVALS.md](EVALS.md) | Eval set, metrics, how to run. |
 | [RUNBOOK.md](RUNBOOK.md) | Start, stop, rollback. |
 | [LEARNING.md](LEARNING.md) | Topics the owner must be able to explain. |

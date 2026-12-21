@@ -16,3 +16,10 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: later milestones need a repo that already installs, tests, and starts.
 - What it does NOT do: search, cart, MCP tools, or chat.
 - Interview question: Why must the Python package be importable by uvicorn, not only by pytest?
+
+### Diet and allergen guardrails (M1)
+- What it is: code checks before a dish enters the cart.
+- Where used: `backend/src/twiggy/diet.py`, `POST /api/cart/add`.
+- Why: hidden tests will try allergen and diet traps. A prompt is not enough.
+- What it does NOT do: it does not place orders or run MCP tools yet.
+- Interview question: Why must `place_order` repeat the same checks later?

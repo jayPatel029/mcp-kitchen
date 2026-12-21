@@ -49,3 +49,9 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: keep pytest `pythonpath` only; flatten the package to `backend/twiggy`.
 - Reason: M0 run check failed with `ModuleNotFoundError: No module named 'twiggy'`. Pytest passed only because of `pythonpath = ["src"]`.
 - Downside: hatch config is slightly more specific than the default.
+
+## D-009: M1 database for tests
+- Choice: tests and local M1 use SQLite unless `DATABASE_URL` is set. Neon remains the production database.
+- Alternatives: require Neon before any M1 code.
+- Reason: creating a Neon project is a human gate. Guardrail tests should still run.
+- Downside: Neon seed is still pending.

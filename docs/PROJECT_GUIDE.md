@@ -2,8 +2,10 @@
 
 Twiggy Genie is a contest project. A user asks for food in chat. The agent uses MCP tools. Code enforces diet, allergens, confirmation, and budget.
 
-The repo can install, check, and run empty apps. The backend answers `/health`. The frontend shows a title. No ordering yet.
+The repo can install, check, and run empty apps. The backend answers `/health`. The frontend shows a title.
+M1 adds an eval token and a cart add that refuses diet and allergen breaks.
 
 ## Change log
 - 2026-12-21: Setup created. No product code.
 - 2026-12-21: M0 skeleton runs. `/health` returns ok. Frontend serves.
+- 2026-12-21: M1 eval token and cart guardrails.

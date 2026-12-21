@@ -7,10 +7,11 @@ For each area write:
 - what it does NOT protect
 - which test proves it
 
-Areas:
-- Auth and eval token
-- Cart and order ownership
-- Diet and allergen checks
-- Confirmation ids
-- Prompt injection
-- Secret storage
+| Area | Note | Status |
+|---|---|---|
+| Auth and eval token | [auth-eval-token.md](auth-eval-token.md) | M1 |
+| Diet and allergen checks | [diet-allergen.md](diet-allergen.md) | M1 |
+| Cart and order ownership | not built | later |
+| Confirmation ids | not built | M3 |
+| Prompt injection | not built | M5 |
+| Secret storage | `.env` gitignored; tokens hashed | partial |

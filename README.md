@@ -3,7 +3,7 @@
 Contest build for India AI Open Round 2. A user orders food through MCP tools or Twiggy's own chat.
 
 ## Status
-M0 skeleton is ready for review. The backend `/health` route and the empty frontend run locally. No ordering features yet.
+M1 guardrails are ready for review. `POST /api/eval/token` returns a token. `POST /api/cart/add` rejects allergen and diet traps. Neon is not set up yet.
 
 ## What is here
 - `docs/DESIGN.md`: agreed design
