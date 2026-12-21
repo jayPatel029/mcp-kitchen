@@ -10,7 +10,7 @@ M1 guardrails are ready for review. `POST /api/eval/token` returns a token. `POS
 - `AGENTS.md`: rules for the coding agent
 - `backend/`: empty FastAPI package and one smoke test
 - `frontend/`: empty React + Vite app and one smoke test
-- Dataset is **not** in Git. Put the contest files in `data/twiggy_genie_v1/` by hand.
+- Dataset is in `data/twiggy_genie_v1/`.
 
 ## Run locally
 Needs: Python 3.12, uv, Node 24, pnpm, make, Docker or gitleaks.

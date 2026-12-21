@@ -72,8 +72,8 @@ Eval script ──/api/eval/token + agent or MCP
 | Groq and Gemini API keys | Environment variables, never Git [A] | Yes: secrets [S] | N/A |
 
 Dataset files already live in `data/twiggy_genie_v1/`. [S]
-The public Git repo must not include the dataset. [S]
-The owner will add the dataset files by hand on each machine that needs them. [S]
+The owner asked to commit and push the dataset to Git. [S]
+Keep the original ids. [S]
 
 ## Security and privacy
 - Untrusted input: user chat, MCP tool arguments, restaurant `description` text, and any external MCP client. [S]
@@ -146,7 +146,7 @@ Prefer simple code over clever code. [S]
 | 8 | Simple Python tool-calling loop. [A] | LangGraph; OpenAI Agents SDK | Owner accepted the simple loop. [A] |
 | 9 | Free tiers only; free public deploy. [A] | Local only; paid cap | Owner accepted free deploy and free tiers. [A] |
 | 10 | Synthetic and demo/eval data only. [A] | Real personal data | Owner accepted synthetic only. [A] |
-| 11 | Dataset stays off Git. [S] | Commit the dataset | Owner said no data on Git. [S] |
+| 11 | Dataset stays off Git. [S] | Commit the dataset | Owner said no data on Git. [S] Superseded 2026-12-21: owner asked to commit and push the dataset. [S] |
 | 12 | No project licence. [S] | MIT or another open licence | Owner chose no licence. [S] |
 | 13 | Owner adds the dataset by hand. [S] | Download script from the contest URL | Owner asked to add it manually. [S] |
 | 14 | Render for API/MCP; Cloudflare Pages for React. [S] | Vercel for frontend; other API hosts | Owner accepted the suggested hosts. [S] |
@@ -158,3 +158,4 @@ Prefer simple code over clever code. [S]
 | 2026-12-21 | Owner: do not put the dataset on Git. [S] |
 | 2026-12-21 | Owner: no project licence. [S] |
 | 2026-12-21 | Owner: add dataset by hand; hosts are Render and Cloudflare Pages. [S] |
+| 2026-12-21 | Owner: commit and push the dataset. [S] |

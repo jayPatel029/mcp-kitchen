@@ -15,7 +15,7 @@ Planned deploy (human gate):
 ## Symptoms
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Dataset missing | Files not copied; folder is gitignored | Copy contest files into `data/twiggy_genie_v1/` |
+| Dataset missing | Files not present in `data/twiggy_genie_v1/` | Restore the contest files in that folder |
 | Render URL slow on first hit | Free service slept | Hit `/health` and wait about one minute |
 
 ## Rollback

@@ -25,6 +25,7 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: Commit the dataset; MIT licence.
 - Reason: Owner decided both.
 - Downside: A clone cannot seed until the owner copies the files.
+- Superseded 2026-12-21: owner asked to commit and push the dataset. Licence stays none.
 
 ## D-005: Hosts
 - Choice: Render for FastAPI + MCP. Cloudflare Pages for React. Neon for Postgres.

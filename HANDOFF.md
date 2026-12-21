@@ -19,5 +19,5 @@ Catalogue seeds from local dataset ids. Neon project is not created.
 
 ## Rules to remember
 - Do not create Neon, push, or deploy without approval.
-- Do not commit `.env` or the dataset.
+- Do not commit `.env`. Dataset is now in Git.
 - No AI co-author lines.

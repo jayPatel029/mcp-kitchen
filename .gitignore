@@ -4,9 +4,6 @@
 !.env.example
 secrets/
 
-# dataset (owner adds by hand; never commit)
-data/
-
 # python
 .venv/
 backend/.venv/

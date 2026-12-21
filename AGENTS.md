@@ -60,7 +60,7 @@ Stop and ask before:
 - Check official docs before relying on a library version or a free-tier limit.
 
 ## Hard rules
-- Dataset stays off Git. Owner adds `data/twiggy_genie_v1/` by hand. Keep ids `R001`… and `D0001`…. (DESIGN: Data and storage)
+- Dataset lives in `data/twiggy_genie_v1/` and is committed to Git. Keep ids `R001`… and `D0001`…. (DESIGN: Data and storage)
 - One user must not see another user's cart, orders, or profile. (DESIGN: Users)
 - Never add a dish with the user's allergen. Never break diet. Mapping: veg = veg only; jain = veg and jain_friendly; eggetarian = veg or egg; nonveg = any dish. Allergens always block. (DESIGN: Architecture, Security)
 - Closed restaurants cannot take orders. (DESIGN: Goals)
