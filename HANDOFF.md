@@ -6,18 +6,17 @@ Overwrite this file at every pause. Hard limit: 30 lines. History is in Git, not
 Written: 2026-12-21 | Branch: dev
 
 ## Where we are
-Project setup is done. No product code yet. M0 has not started.
-Design is in `docs/DESIGN.md`. Dataset is local only, not in Git.
+M0 Skeleton is ready for review. `/health` returns ok. Frontend serves on Vite.
+`make check` passes. No commerce, MCP, or agent code yet.
 
 ## Next
-1. Wait for the owner to say `continue`, then start `docs/milestones/M0.md`.
+1. Wait for the owner to review M0. Start M1 only after `continue`.
 
 ## Decided
 - FastAPI + MCP Python SDK, React + Vite, Neon, Groq then Gemini.
-- v1 is M1-M6 plus streaming chat, tool trace, and cart panel.
 - Dataset off Git. No licence. Hosts: Render and Cloudflare Pages.
 
 ## Rules to remember
-- Do not start M0 until the owner says continue.
 - Fake model while building. Live LLM calls need owner approval.
 - Do not push, deploy, or create accounts.
+- Do not start M1 until the owner says continue.

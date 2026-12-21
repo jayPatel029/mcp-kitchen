@@ -9,3 +9,10 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: a new session can start from AGENTS.md, HANDOFF.md, and STATUS.md.
 - What it does NOT do: it does not order food or run MCP tools.
 - Interview question: Why does setup stop before M0?
+
+### Skeleton app (M0)
+- What it is: empty FastAPI app with `/health`, empty React page, and `make check`.
+- Where used: `backend/src/twiggy/main.py`, `frontend/src/App.tsx`, `Makefile`.
+- Why: later milestones need a repo that already installs, tests, and starts.
+- What it does NOT do: search, cart, MCP tools, or chat.
+- Interview question: Why must the Python package be importable by uvicorn, not only by pytest?

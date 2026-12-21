@@ -43,3 +43,9 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: npm.
 - Reason: Profile default.
 - Downside: pnpm is not on the default PATH on this machine; Makefile falls back to `/home/jaysu/.local/node/bin/pnpm`.
+
+## D-008: Hatch package path
+- Choice: `packages = ["src/twiggy"]` so uvicorn can import `twiggy`.
+- Alternatives: keep pytest `pythonpath` only; flatten the package to `backend/twiggy`.
+- Reason: M0 run check failed with `ModuleNotFoundError: No module named 'twiggy'`. Pytest passed only because of `pythonpath = ["src"]`.
+- Downside: hatch config is slightly more specific than the default.

@@ -3,13 +3,13 @@
 Last updated: 2026-12-21
 
 ## Now
-Setup is done. M0 has not started. Waiting for the owner to say `continue`.
+M0 Skeleton is ready for review. Empty backend and frontend run. `make check` passes. M1 has not started.
 
 ## Milestones
 
 | # | Name | State |
 |---|---|---|
-| M0 | Skeleton | pending |
+| M0 | Skeleton | ready for review |
 | M1 | Guardrails | pending |
 | M2 | Commerce | pending |
 | M3 | MCP | pending |
@@ -24,4 +24,4 @@ States: pending / in progress / ready for review / approved / blocked.
 
 | Decision | Needed by |
 |---|---|
-| Git author name and email are not configured on this machine | first commit |
+| None | |

@@ -3,7 +3,7 @@
 Contest build for India AI Open Round 2. A user orders food through MCP tools or Twiggy's own chat.
 
 ## Status
-Setup only. No product features are built yet. M0 has not started.
+M0 skeleton is ready for review. The backend `/health` route and the empty frontend run locally. No ordering features yet.
 
 ## What is here
 - `docs/DESIGN.md`: agreed design

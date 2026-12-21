@@ -2,7 +2,8 @@
 
 Twiggy Genie is a contest project. A user asks for food in chat. The agent uses MCP tools. Code enforces diet, allergens, confirmation, and budget.
 
-Nothing product-facing is built yet. This guide will grow each milestone.
+The repo can install, check, and run empty apps. The backend answers `/health`. The frontend shows a title. No ordering yet.
 
 ## Change log
 - 2026-12-21: Setup created. No product code.
+- 2026-12-21: M0 skeleton runs. `/health` returns ok. Frontend serves.
