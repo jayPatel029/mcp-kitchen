@@ -3,7 +3,7 @@
 Last updated: 2026-12-21
 
 ## Now
-M2 Commerce is ready for review. Search, cart, orders, ETA, closed restaurants, and the status simulator work.
+M3 MCP is ready for review. Eight tools work at `/mcp` with a bearer token. `place_order` needs a confirmation id.
 
 ## Milestones
 
@@ -11,8 +11,8 @@ M2 Commerce is ready for review. Search, cart, orders, ETA, closed restaurants, 
 |---|---|---|
 | M0 | Skeleton | approved |
 | M1 | Guardrails | approved |
-| M2 | Commerce | ready for review |
-| M3 | MCP | pending |
+| M2 | Commerce | approved |
+| M3 | MCP | ready for review |
 | M4 | Genie agent | pending |
 | M5 | Injection | pending |
 | M6 | Genie UI | pending |

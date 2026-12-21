@@ -6,18 +6,17 @@ Overwrite this file at every pause. Hard limit: 30 lines. History is in Git, not
 Written: 2026-12-21 | Branch: dev
 
 ## Where we are
-M2 is ready for review. Search, cart, orders, ETA, closed restaurants, and the status simulator work.
-Neon catalogue is seeded. Tests use SQLite.
+M3 is ready for review. Eight MCP tools work at `/mcp` with the eval bearer token.
+`place_order` needs a confirmation id from `preview_order`. Tests use SQLite.
 
 ## Next
-1. Owner reviews M2. Try one search and one order locally.
-2. Start M3 only after `continue`.
+1. Owner calls one tool from MCP Inspector or Cursor.
+2. Start M4 only after `continue`.
 
 ## Decided
-- ETA uses haversine, 20 km/h, city centres for eval users.
-- One cart stays at one restaurant.
-- Order status is computed from age, 30 seconds per step.
-- Confirmation ids stay in M3.
+- Official MCP SDK, Streamable HTTP at `/mcp`.
+- Confirmation id: 10 minutes, single use, bound to user and cart.
+- HTTP place order uses the same confirmation check.
 
 ## Rules to remember
 - Do not push or deploy without approval.

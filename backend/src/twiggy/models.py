@@ -69,6 +69,7 @@ class Order(Base):
     restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"))
     total: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    cancelled: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class OrderItem(Base):
@@ -79,3 +80,13 @@ class OrderItem(Base):
     dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"))
     quantity: Mapped[int] = mapped_column(Integer)
     price: Mapped[int] = mapped_column(Integer)
+
+
+class Confirmation(Base):
+    __tablename__ = "confirmations"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    cart_hash: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used: Mapped[bool] = mapped_column(Boolean, default=False)

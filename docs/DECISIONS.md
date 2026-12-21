@@ -80,3 +80,21 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: Build confirmation in M2.
 - Reason: M3 owns the confirmation-id flow.
 - Downside: The HTTP order route can place without a confirmation id until M3.
+
+## D-014: MCP SDK and auth
+- Choice: Official `mcp` 2.4.0, Streamable HTTP at `/mcp`. The eval bearer token is checked by a `TokenVerifier`.
+- Alternatives: FastMCP; leave `/mcp` open and check the token inside each tool.
+- Reason: DESIGN asks for the official SDK and per-user bearer auth.
+- Downside: The SDK also publishes OAuth metadata. v1 does not run a login server. Clients send the eval token.
+
+## D-015: Confirmation on HTTP too
+- Choice: `POST /api/orders` needs the same confirmation id as MCP `place_order`.
+- Alternatives: Gate only the MCP tool.
+- Reason: One place-order rule is easier to explain and test.
+- Downside: Old M2 clients that posted `/api/orders` with no body now fail.
+
+## D-016: Budget and cancel
+- Choice: `place_order` fails when cart total is above the user's budget. `cancel_order` works until status is DELIVERED.
+- Alternatives: Leave budget to Genie; allow cancel after delivery.
+- Reason: Hidden tests include budget traps. Cancel is one of the eight tools.
+- Downside: A user cannot cancel after the simulator reaches DELIVERED.

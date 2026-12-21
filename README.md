@@ -3,7 +3,7 @@
 Contest build for India AI Open Round 2. A user orders food through MCP tools or Twiggy's own chat.
 
 ## Status
-M2 commerce is ready for review. Search can filter by ETA. Closed restaurants cannot take orders. `POST /api/orders` places a cart. Local run uses Neon Postgres from `.env` or `.env.local`.
+M3 MCP is ready for review. `/mcp` needs the eval bearer token. `place_order` needs a confirmation id from `preview_order`. Local run uses Neon Postgres from `.env` or `.env.local`.
 
 ## What is here
 - `docs/DESIGN.md`: agreed design
@@ -22,6 +22,11 @@ make run
 ```
 
 `SKIP_AUDIT=1 make check` skips dependency audits when offline.
+
+## MCP
+1. Start the backend.
+2. `POST /api/eval/token` with a profile. Keep the returned token.
+3. Point an MCP client at `http://127.0.0.1:8000/mcp` with header `Authorization: Bearer <token>`.
 
 ## Licence
 No licence. All rights reserved, except GitHub view and fork.

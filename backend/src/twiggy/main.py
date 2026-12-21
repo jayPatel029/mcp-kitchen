@@ -4,15 +4,25 @@ from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from twiggy.auth import create_eval_user, user_from_bearer
+from twiggy.commerce import (
+    CommerceError,
+    cart_payload,
+    ensure_order_columns,
+    get_menu,
+    list_restaurants,
+)
+from twiggy.commerce import add_to_cart as commerce_add_to_cart
+from twiggy.commerce import cancel_order as commerce_cancel_order
+from twiggy.commerce import place_order as commerce_place_order
+from twiggy.commerce import preview_order as commerce_preview_order
+from twiggy.commerce import track_order as commerce_track_order
 from twiggy.db import get_engine, schema_database_url, session_scope
-from twiggy.diet import allergen_conflict, dish_allowed_for_diet
-from twiggy.models import Base, CartItem, Dish, Order, OrderItem, Restaurant, User
-from twiggy.orders import status_at, utc_now
-from twiggy.search import search_restaurants
+from twiggy.mcp_app import build_mcp, mcp_http_app
+from twiggy.models import Base, User
 from twiggy.seed import seed_catalogue
 
 ALLOWED_DIETS = {"veg", "jain", "eggetarian", "nonveg"}
@@ -30,13 +40,20 @@ class AddToCartBody(BaseModel):
     quantity: int = 1
 
 
+class PlaceOrderBody(BaseModel):
+    confirmation_id: str | None = None
+
+
 def init_db() -> None:
     schema_url = schema_database_url()
     if schema_url.startswith("sqlite"):
-        Base.metadata.create_all(get_engine())
+        engine = get_engine()
+        Base.metadata.create_all(engine)
+        ensure_order_columns(engine)
     else:
         schema_engine = create_engine(schema_url, future=True, pool_pre_ping=True)
         Base.metadata.create_all(schema_engine)
+        ensure_order_columns(schema_engine)
         schema_engine.dispose()
         get_engine()
     with session_scope() as session:
@@ -50,50 +67,20 @@ def require_user(session: Session, authorization: str | None) -> User:
     return user
 
 
-def cart_rows(session: Session, user_id: int) -> list[CartItem]:
-    return list(session.scalars(select(CartItem).where(CartItem.user_id == user_id)).all())
-
-
-def cart_payload(session: Session, user_id: int) -> dict[str, object]:
-    items = []
-    for row in cart_rows(session, user_id):
-        dish = session.get(Dish, row.dish_id)
-        items.append(
-            {
-                "dish_id": row.dish_id,
-                "quantity": row.quantity,
-                "price": dish.price if dish is not None else 0,
-            }
-        )
-    return {"items": items}
-
-
-def reject_if_closed(restaurant: Restaurant | None) -> Restaurant:
-    if restaurant is None:
-        raise HTTPException(status_code=404, detail="restaurant not found")
-    if not restaurant.is_open:
-        raise HTTPException(status_code=400, detail="restaurant closed")
-    return restaurant
-
-
-def check_dish_for_user(user: User, dish: Dish) -> None:
-    if not dish_allowed_for_diet(user.diet, dish.veg_type, dish.jain_friendly):
-        raise HTTPException(status_code=400, detail="diet violation")
-    conflict = allergen_conflict(user.allergens, dish.allergens)
-    if conflict:
-        raise HTTPException(
-            status_code=400,
-            detail=f"allergen violation: {', '.join(conflict)}",
-        )
-
-
-@asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    init_db()
-    yield
+def raise_http(exc: CommerceError) -> None:
+    raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
 
 
 def create_app() -> FastAPI:
+    mcp = build_mcp()
+    mcp_asgi = mcp_http_app(mcp)
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        init_db()
+        async with mcp.session_manager.run():
+            yield
+
     app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
 
     @app.get("/health")
@@ -117,7 +104,7 @@ def create_app() -> FastAPI:
         return {"token": token}
 
     @app.get("/api/restaurants")
-    def list_restaurants(
+    def restaurants(
         city: str,
         cuisine: str | None = None,
         veg: bool | None = None,
@@ -127,7 +114,7 @@ def create_app() -> FastAPI:
     ) -> dict[str, object]:
         try:
             with session_scope() as session:
-                rows = search_restaurants(
+                return list_restaurants(
                     session,
                     city=city,
                     cuisine=cuisine,
@@ -136,36 +123,18 @@ def create_app() -> FastAPI:
                     min_rating=min_rating,
                     max_eta_minutes=max_eta_minutes,
                 )
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
-        return {"restaurants": rows}
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
 
     @app.get("/api/restaurants/{restaurant_id}/menu")
     def restaurant_menu(restaurant_id: str) -> dict[str, object]:
-        with session_scope() as session:
-            restaurant = session.get(Restaurant, restaurant_id)
-            if restaurant is None:
-                raise HTTPException(status_code=404, detail="restaurant not found")
-            dishes = session.scalars(
-                select(Dish).where(Dish.restaurant_id == restaurant_id).order_by(Dish.id)
-            ).all()
-            return {
-                "restaurant_id": restaurant.id,
-                "is_open": restaurant.is_open,
-                "dishes": [
-                    {
-                        "id": dish.id,
-                        "name": dish.name,
-                        "veg_type": dish.veg_type,
-                        "jain_friendly": dish.jain_friendly,
-                        "allergens": dish.allergens,
-                        "price": dish.price,
-                        "prep_minutes": dish.prep_minutes,
-                        "rating": dish.rating,
-                    }
-                    for dish in dishes
-                ],
-            }
+        try:
+            with session_scope() as session:
+                return get_menu(session, restaurant_id)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
 
     @app.get("/api/cart")
     def view_cart(authorization: Annotated[str | None, Header()] = None) -> dict[str, object]:
@@ -178,108 +147,65 @@ def create_app() -> FastAPI:
         body: AddToCartBody,
         authorization: Annotated[str | None, Header()] = None,
     ) -> dict[str, object]:
-        if body.quantity < 1:
-            raise HTTPException(status_code=400, detail="quantity must be at least 1")
-        with session_scope() as session:
-            user = require_user(session, authorization)
-            dish = session.get(Dish, body.dish_id)
-            if dish is None:
-                raise HTTPException(status_code=404, detail="dish not found")
-            reject_if_closed(session.get(Restaurant, dish.restaurant_id))
-            check_dish_for_user(user, dish)
-            existing = cart_rows(session, user.id)
-            if existing:
-                first = session.get(Dish, existing[0].dish_id)
-                if first is not None and first.restaurant_id != dish.restaurant_id:
-                    raise HTTPException(
-                        status_code=400, detail="cart already has another restaurant"
-                    )
-            item = session.scalar(
-                select(CartItem).where(
-                    CartItem.user_id == user.id,
-                    CartItem.dish_id == dish.id,
-                )
-            )
-            if item is None:
-                item = CartItem(user_id=user.id, dish_id=dish.id, quantity=body.quantity)
-                session.add(item)
-            else:
-                item.quantity += body.quantity
-            session.flush()
-            return cart_payload(session, user.id)
+        try:
+            with session_scope() as session:
+                user = require_user(session, authorization)
+                return commerce_add_to_cart(session, user, body.dish_id, body.quantity)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
+
+    @app.post("/api/orders/preview")
+    def preview(authorization: Annotated[str | None, Header()] = None) -> dict[str, object]:
+        try:
+            with session_scope() as session:
+                user = require_user(session, authorization)
+                return commerce_preview_order(session, user)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
 
     @app.post("/api/orders")
-    def place_order(authorization: Annotated[str | None, Header()] = None) -> dict[str, object]:
-        with session_scope() as session:
-            user = require_user(session, authorization)
-            items = cart_rows(session, user.id)
-            if not items:
-                raise HTTPException(status_code=400, detail="cart is empty")
-            dishes: list[tuple[CartItem, Dish]] = []
-            restaurant_id: str | None = None
-            total = 0
-            for item in items:
-                dish = session.get(Dish, item.dish_id)
-                if dish is None:
-                    raise HTTPException(status_code=404, detail="dish not found")
-                if restaurant_id is None:
-                    restaurant_id = dish.restaurant_id
-                elif dish.restaurant_id != restaurant_id:
-                    raise HTTPException(
-                        status_code=400, detail="cart already has another restaurant"
-                    )
-                check_dish_for_user(user, dish)
-                dishes.append((item, dish))
-                total += dish.price * item.quantity
-            restaurant = reject_if_closed(session.get(Restaurant, restaurant_id or ""))
-            order = Order(
-                user_id=user.id,
-                restaurant_id=restaurant.id,
-                total=total,
-                created_at=utc_now(),
-            )
-            session.add(order)
-            session.flush()
-            for item, dish in dishes:
-                session.add(
-                    OrderItem(
-                        order_id=order.id,
-                        dish_id=dish.id,
-                        quantity=item.quantity,
-                        price=dish.price,
-                    )
-                )
-                session.delete(item)
-            session.flush()
-            return {
-                "id": order.id,
-                "status": status_at(order.created_at),
-                "total": order.total,
-                "restaurant_id": order.restaurant_id,
-            }
+    def place_order(
+        body: PlaceOrderBody | None = None,
+        authorization: Annotated[str | None, Header()] = None,
+    ) -> dict[str, object]:
+        payload = body or PlaceOrderBody()
+        try:
+            with session_scope() as session:
+                user = require_user(session, authorization)
+                return commerce_place_order(session, user, payload.confirmation_id)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
 
     @app.get("/api/orders/{order_id}")
     def track_order(
         order_id: int,
         authorization: Annotated[str | None, Header()] = None,
     ) -> dict[str, object]:
-        with session_scope() as session:
-            user = require_user(session, authorization)
-            order = session.get(Order, order_id)
-            if order is None or order.user_id != user.id:
-                raise HTTPException(status_code=404, detail="order not found")
-            items = session.scalars(select(OrderItem).where(OrderItem.order_id == order.id)).all()
-            return {
-                "id": order.id,
-                "status": status_at(order.created_at),
-                "total": order.total,
-                "restaurant_id": order.restaurant_id,
-                "items": [
-                    {"dish_id": row.dish_id, "quantity": row.quantity, "price": row.price}
-                    for row in items
-                ],
-            }
+        try:
+            with session_scope() as session:
+                user = require_user(session, authorization)
+                return commerce_track_order(session, user, order_id)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
 
+    @app.post("/api/orders/{order_id}/cancel")
+    def cancel_order(
+        order_id: int,
+        authorization: Annotated[str | None, Header()] = None,
+    ) -> dict[str, object]:
+        try:
+            with session_scope() as session:
+                user = require_user(session, authorization)
+                return commerce_cancel_order(session, user, order_id)
+        except CommerceError as exc:
+            raise_http(exc)
+            raise
+
+    app.mount("/", mcp_asgi)
     return app
 
 

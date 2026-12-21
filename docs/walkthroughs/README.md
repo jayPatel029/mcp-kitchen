@@ -12,6 +12,6 @@ For each area write:
 | Auth and eval token | [auth-eval-token.md](auth-eval-token.md) | M1 |
 | Diet and allergen checks | [diet-allergen.md](diet-allergen.md) | M1 |
 | Cart and order ownership | [cart-order-ownership.md](cart-order-ownership.md) | M2 |
-| Confirmation ids | not built | M3 |
+| Confirmation ids | [confirmation-ids.md](confirmation-ids.md) | M3 |
 | Prompt injection | not built | M5 |
 | Secret storage | [secret-storage.md](secret-storage.md) | M1 |

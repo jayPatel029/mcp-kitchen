@@ -100,7 +100,13 @@ def test_place_order_rejects_closed_restaurant(client: TestClient) -> None:
         user = session.scalar(select(User).where(User.token_hash == hash_token(token)))
         assert user is not None
         session.add(CartItem(user_id=user.id, dish_id="D0301", quantity=1))
-    response = client.post("/api/orders", headers=_auth(token))
+    preview = client.post("/api/orders/preview", headers=_auth(token))
+    assert preview.status_code == 200
+    response = client.post(
+        "/api/orders",
+        headers=_auth(token),
+        json={"confirmation_id": preview.json()["confirmation_id"]},
+    )
     assert response.status_code == 400
     assert "closed" in response.json()["detail"].lower()
 
@@ -115,7 +121,13 @@ def test_place_order_and_status_simulator(
         headers=_auth(token),
     )
     assert add.status_code == 200
-    placed = client.post("/api/orders", headers=_auth(token))
+    preview = client.post("/api/orders/preview", headers=_auth(token))
+    assert preview.status_code == 200
+    placed = client.post(
+        "/api/orders",
+        headers=_auth(token),
+        json={"confirmation_id": preview.json()["confirmation_id"]},
+    )
     assert placed.status_code == 200
     order_id = placed.json()["id"]
     assert placed.json()["status"] == "PLACED"
@@ -151,7 +163,13 @@ def test_order_is_hidden_from_another_user(client: TestClient) -> None:
         json={"dish_id": "D0001", "quantity": 1},
         headers=_auth(owner),
     )
-    placed = client.post("/api/orders", headers=_auth(owner))
+    preview = client.post("/api/orders/preview", headers=_auth(owner))
+    assert preview.status_code == 200
+    placed = client.post(
+        "/api/orders",
+        headers=_auth(owner),
+        json={"confirmation_id": preview.json()["confirmation_id"]},
+    )
     assert placed.status_code == 200
     order_id = placed.json()["id"]
     stranger = client.get(f"/api/orders/{order_id}", headers=_auth(other))

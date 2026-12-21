@@ -37,3 +37,10 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: the contest needs ETA filters, closed-restaurant blocks, and a visible order lifecycle.
 - What it does NOT do: it does not issue confirmation ids or run MCP tools.
 - Interview question: Why is ETA travel rounded up, and why does a 30-minute search drop Mumbai restaurants for a Bengaluru user?
+
+### MCP tools and confirmation ids (M3)
+- What it is: eight MCP tools at `/mcp`, plus a 10-minute single-use confirmation id.
+- Where used: `backend/src/twiggy/mcp_app.py`, `confirm.py`, `commerce.py`.
+- Why: contest clients call `/mcp` with the eval token. `place_order` must not skip preview.
+- What it does NOT do: it does not run Genie chat or hide restaurant prompt injections.
+- Interview question: Why is the confirmation id bound to both the user and the cart hash?
