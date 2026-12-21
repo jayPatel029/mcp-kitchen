@@ -56,3 +56,27 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: require Neon before any M1 code.
 - Reason: creating a Neon project is a human gate. Guardrail tests should still run.
 - Downside: Local run needs `.env` or `.env.local`. A shell `DATABASE_URL` overrides those files.
+
+## D-010: City centres for ETA
+- Choice: Eval users with only a city use a fixed centre: Bengaluru 12.9716, 77.5946; Mumbai 19.0760, 72.8777; Delhi 28.6139, 77.2090; Hyderabad 17.3850, 78.4867; Chennai 13.0827, 80.2707; Pune 18.5204, 73.8567.
+- Alternatives: Average of restaurant coordinates in that city.
+- Reason: DESIGN says eval users use the city centre. The dataset has no address field.
+- Downside: A real address would give a different ETA.
+
+## D-011: One restaurant per cart
+- Choice: A cart may hold dishes from only one restaurant.
+- Alternatives: Allow mixed restaurants and split the order.
+- Reason: One order maps to one restaurant. Mixed carts would need split delivery.
+- Downside: The user must clear or finish a cart before ordering elsewhere.
+
+## D-012: Order status simulator
+- Choice: Status is computed from order age. Each step lasts 30 seconds: PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED.
+- Alternatives: A background worker that writes status; advance on each track call.
+- Reason: A read should not change state. Tests can move the clock.
+- Downside: Status is not stored. A restart does not change the computed status.
+
+## D-013: Confirmation stays in M3
+- Choice: M2 `POST /api/orders` places the cart. MCP `place_order` confirmation ids come in M3.
+- Alternatives: Build confirmation in M2.
+- Reason: M3 owns the confirmation-id flow.
+- Downside: The HTTP order route can place without a confirmation id until M3.

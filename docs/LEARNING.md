@@ -30,3 +30,10 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: v1 stores the catalogue, users, and carts in Neon. Tests still use SQLite.
 - What it does NOT do: it does not put the database URL in Git or in the browser.
 - Interview question: Why use the pooled URL for app queries and the unpooled URL for `CREATE TABLE`?
+
+### Commerce search, ETA, and orders (M2)
+- What it is: restaurant search, cart, place order, and a status clock.
+- Where used: `backend/src/twiggy/search.py`, `eta.py`, `orders.py`, `main.py`.
+- Why: the contest needs ETA filters, closed-restaurant blocks, and a visible order lifecycle.
+- What it does NOT do: it does not issue confirmation ids or run MCP tools.
+- Interview question: Why is ETA travel rounded up, and why does a 30-minute search drop Mumbai restaurants for a Bengaluru user?

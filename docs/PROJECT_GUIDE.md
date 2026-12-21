@@ -4,6 +4,7 @@ Twiggy Genie is a contest project. A user asks for food in chat. The agent uses 
 
 The repo can install, check, and run empty apps. The backend answers `/health`. The frontend shows a title.
 M1 adds an eval token and a cart add that refuses diet and allergen breaks.
+M2 adds search with ETA, closed-restaurant blocks, place order, and a status clock.
 
 ## Change log
 - 2026-12-21: Setup created. No product code.
@@ -11,3 +12,4 @@ M1 adds an eval token and a cart add that refuses diet and allergen breaks.
 - 2026-12-21: M1 eval token and cart guardrails.
 - 2026-12-21: Dataset is committed in `data/twiggy_genie_v1/`.
 - 2026-12-21: Local backend reads Neon from `.env` or `.env.local` and seeds the catalogue there.
+- 2026-12-21: M2 search, cart, orders, ETA, and status simulator.

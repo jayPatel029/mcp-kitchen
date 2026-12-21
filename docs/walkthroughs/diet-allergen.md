@@ -1,8 +1,8 @@
 # Diet and allergen checks
 
 ## What the code does
-`POST /api/cart/add` loads the user from the bearer token and the dish by id.
-Code rejects the add when the dish breaks the user's diet or contains a user allergen.
+`POST /api/cart/add` and `POST /api/orders` load the user from the bearer token and the dish by id.
+Code rejects the add or the order when the dish breaks the user's diet or contains a user allergen.
 The model is not asked to decide this.
 
 Diet mapping:
@@ -13,7 +13,7 @@ Diet mapping:
 Allergens always block.
 
 ## What it does NOT protect
-- `place_order` is not built yet. The same checks must run again there.
+- Confirmation ids are not built yet. That is M3.
 - Restaurant description text is stored as data. Injection handling is M5.
 
 ## Test that proves it

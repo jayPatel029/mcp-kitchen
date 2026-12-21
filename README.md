@@ -3,7 +3,7 @@
 Contest build for India AI Open Round 2. A user orders food through MCP tools or Twiggy's own chat.
 
 ## Status
-M1 guardrails are ready for review. `POST /api/eval/token` returns a token. `POST /api/cart/add` rejects allergen and diet traps. Local run uses Neon Postgres from `.env` or `.env.local`.
+M2 commerce is ready for review. Search can filter by ETA. Closed restaurants cannot take orders. `POST /api/orders` places a cart. Local run uses Neon Postgres from `.env` or `.env.local`.
 
 ## What is here
 - `docs/DESIGN.md`: agreed design
