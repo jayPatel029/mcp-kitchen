@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Install: git config core.hooksPath .githooks
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+"$root/scripts/secret_scan.sh" staged "$root"
+"$root/scripts/check_handoff.sh"

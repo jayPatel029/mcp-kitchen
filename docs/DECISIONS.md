@@ -1,0 +1,45 @@
+# Decisions
+
+Format: Choice / Alternatives / Reason / Downside.
+
+## D-001: Stack
+- Choice: FastAPI + official MCP Python SDK; React + Vite; Neon Postgres.
+- Alternatives: TypeScript Next.js + Node; Supabase; MongoDB.
+- Reason: Owner chose FastAPI, then React Vite, and accepted Neon.
+- Downside: Two languages in one repo.
+
+## D-002: Models
+- Choice: Groq free tier first, Gemini free tier fallback. Fake model while building.
+- Alternatives: Groq only; LangGraph.
+- Reason: Owner asked for Gemini fallback. Simple Python tool-calling loop.
+- Downside: Two API keys and two quota limits.
+
+## D-003: Diet mapping
+- Choice: veg = veg only; jain = veg and jain_friendly; eggetarian = veg or egg; nonveg = any. Allergens always block.
+- Alternatives: Treat jain as veg; treat eggetarian as veg.
+- Reason: Owner accepted the strict mapping.
+- Downside: Hidden tests may use edge cases we have not seen.
+
+## D-004: Dataset and licence
+- Choice: Dataset stays off Git. Owner adds it by hand. No project licence.
+- Alternatives: Commit the dataset; MIT licence.
+- Reason: Owner decided both.
+- Downside: A clone cannot seed until the owner copies the files.
+
+## D-005: Hosts
+- Choice: Render for FastAPI + MCP. Cloudflare Pages for React. Neon for Postgres.
+- Alternatives: Vercel for frontend; local only.
+- Reason: Owner accepted the suggested free hosts.
+- Downside: Render free sleeps after idle time.
+
+## D-006: Packs
+- Choice: security, ai-models, deploy, portfolio on. data-sensitive off.
+- Alternatives: Turn data-sensitive on for demo profiles.
+- Reason: Owner chose off. v1 has no real customer data.
+- Downside: Demo address, diet, and allergens still need isolation via the security pack.
+
+## D-007: Frontend package manager
+- Choice: pnpm, as the node-web profile says.
+- Alternatives: npm.
+- Reason: Profile default.
+- Downside: pnpm is not on the default PATH on this machine; Makefile falls back to `/home/jaysu/.local/node/bin/pnpm`.
