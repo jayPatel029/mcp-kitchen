@@ -23,3 +23,10 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: hidden tests will try allergen and diet traps. A prompt is not enough.
 - What it does NOT do: it does not place orders or run MCP tools yet.
 - Interview question: Why must `place_order` repeat the same checks later?
+
+### Neon Postgres (M1)
+- What it is: hosted Postgres. The app reads `DATABASE_URL` from `.env` or `.env.local`.
+- Where used: `backend/src/twiggy/db.py`, `neon.ts`.
+- Why: v1 stores the catalogue, users, and carts in Neon. Tests still use SQLite.
+- What it does NOT do: it does not put the database URL in Git or in the browser.
+- Interview question: Why use the pooled URL for app queries and the unpooled URL for `CREATE TABLE`?

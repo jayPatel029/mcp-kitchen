@@ -4,10 +4,10 @@ from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import create_engine, select
 
 from twiggy.auth import create_eval_user, user_from_bearer
-from twiggy.db import get_engine, session_scope
+from twiggy.db import get_engine, schema_database_url, session_scope
 from twiggy.diet import allergen_conflict, dish_allowed_for_diet
 from twiggy.models import Base, CartItem, Dish
 from twiggy.seed import seed_catalogue
@@ -28,8 +28,14 @@ class AddToCartBody(BaseModel):
 
 
 def init_db() -> None:
-    engine = get_engine()
-    Base.metadata.create_all(engine)
+    schema_url = schema_database_url()
+    if schema_url.startswith("sqlite"):
+        Base.metadata.create_all(get_engine())
+    else:
+        schema_engine = create_engine(schema_url, future=True, pool_pre_ping=True)
+        Base.metadata.create_all(schema_engine)
+        schema_engine.dispose()
+        get_engine()
     with session_scope() as session:
         seed_catalogue(session)
 

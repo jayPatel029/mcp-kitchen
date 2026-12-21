@@ -21,11 +21,11 @@ Format: Choice / Alternatives / Reason / Downside.
 - Downside: Hidden tests may use edge cases we have not seen.
 
 ## D-004: Dataset and licence
-- Choice: Dataset stays off Git. Owner adds it by hand. No project licence.
-- Alternatives: Commit the dataset; MIT licence.
-- Reason: Owner decided both.
-- Downside: A clone cannot seed until the owner copies the files.
-- Superseded 2026-12-21: owner asked to commit and push the dataset. Licence stays none.
+- Choice: Dataset is committed in `data/twiggy_genie_v1/`. No project licence.
+- Alternatives: Keep the dataset off Git; MIT licence.
+- Reason: Owner first kept the dataset off Git, then asked to commit and push it.
+- Downside: The contest dataset is in the GitHub repo.
+- Superseded 2026-12-21: Dataset stays off Git. Owner adds it by hand.
 
 ## D-005: Hosts
 - Choice: Render for FastAPI + MCP. Cloudflare Pages for React. Neon for Postgres.
@@ -55,4 +55,4 @@ Format: Choice / Alternatives / Reason / Downside.
 - Choice: tests and local M1 use SQLite unless `DATABASE_URL` is set. Neon remains the production database.
 - Alternatives: require Neon before any M1 code.
 - Reason: creating a Neon project is a human gate. Guardrail tests should still run.
-- Downside: Neon seed is still pending.
+- Downside: Local run needs `.env` or `.env.local`. A shell `DATABASE_URL` overrides those files.

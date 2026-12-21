@@ -148,7 +148,8 @@ Prefer simple code over clever code. [S]
 | 10 | Synthetic and demo/eval data only. [A] | Real personal data | Owner accepted synthetic only. [A] |
 | 11 | Dataset stays off Git. [S] | Commit the dataset | Owner said no data on Git. [S] Superseded 2026-12-21: owner asked to commit and push the dataset. [S] |
 | 12 | No project licence. [S] | MIT or another open licence | Owner chose no licence. [S] |
-| 13 | Owner adds the dataset by hand. [S] | Download script from the contest URL | Owner asked to add it manually. [S] |
+| 13 | Owner adds the dataset by hand. [S] | Download script from the contest URL | Owner asked to add it manually. [S] Superseded 2026-12-21: dataset is committed to Git. [S] |
+| 15 | Dataset is committed and pushed to Git. [S] | Keep the dataset off Git | Owner asked to put the dataset on Git. [S] |
 | 14 | Render for API/MCP; Cloudflare Pages for React. [S] | Vercel for frontend; other API hosts | Owner accepted the suggested hosts. [S] |
 
 ## Change log

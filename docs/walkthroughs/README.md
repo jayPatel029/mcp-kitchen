@@ -14,4 +14,4 @@ For each area write:
 | Cart and order ownership | not built | later |
 | Confirmation ids | not built | M3 |
 | Prompt injection | not built | M5 |
-| Secret storage | `.env` gitignored; tokens hashed | partial |
+| Secret storage | [secret-storage.md](secret-storage.md) | M1 |

@@ -9,3 +9,5 @@ M1 adds an eval token and a cart add that refuses diet and allergen breaks.
 - 2026-12-21: Setup created. No product code.
 - 2026-12-21: M0 skeleton runs. `/health` returns ok. Frontend serves.
 - 2026-12-21: M1 eval token and cart guardrails.
+- 2026-12-21: Dataset is committed in `data/twiggy_genie_v1/`.
+- 2026-12-21: Local backend reads Neon from `.env` or `.env.local` and seeds the catalogue there.

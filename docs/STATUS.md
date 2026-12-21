@@ -3,7 +3,7 @@
 Last updated: 2026-12-21
 
 ## Now
-M1 Guardrails is ready for review. Eval tokens work. Add-to-cart rejects diet and allergen traps. Neon is not created yet.
+M1 Guardrails is ready for review. Eval tokens work. Add-to-cart rejects diet and allergen traps. Catalogue is seeded on Neon.
 
 ## Milestones
 
@@ -24,4 +24,4 @@ States: pending / in progress / ready for review / approved / blocked.
 
 | Decision | Needed by |
 |---|---|
-| Create a Neon project for this app? | before Neon seed |
+| None | |

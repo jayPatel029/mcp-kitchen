@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     db_path = tmp_path / "twiggy.db"
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_path}")
+    monkeypatch.delenv("DATABASE_URL_UNPOOLED", raising=False)
     monkeypatch.setenv(
         "TWIGGY_DATA_DIR",
         str(Path(__file__).resolve().parents[2] / "data" / "twiggy_genie_v1"),
