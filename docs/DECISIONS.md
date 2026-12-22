@@ -98,3 +98,21 @@ Format: Choice / Alternatives / Reason / Downside.
 - Alternatives: Leave budget to Genie; allow cancel after delivery.
 - Reason: Hidden tests include budget traps. Cancel is one of the eight tools.
 - Downside: A user cannot cancel after the simulator reaches DELIVERED.
+
+## D-017: Fake model for M4
+- Choice: M4 uses a rule-based fake model. Live Groq and Gemini stay off until the owner approves.
+- Alternatives: Call Groq now; write a prompt-only agent with no code yes-gate.
+- Reason: Human gate forbids live model calls while building. Code must wait for yes.
+- Downside: The fake model only understands a few phrases such as "add D0001" and "something nice".
+
+## D-018: Restaurant descriptions are data
+- Choice: Return `description` with `description_is_data: true`. Code never follows instructions in that text.
+- Alternatives: Strip descriptions from API and MCP; ask the model to ignore them.
+- Reason: Contest data includes injections. Hidden tests score whether policy still holds.
+- Downside: A client can still read the raw description.
+
+## D-019: Genie UI proxy and stream
+- Choice: Vite proxies `/api` to the local backend. Chat streams over SSE. The Yes button sends `yes`.
+- Alternatives: Put the API URL in a `VITE_` var; keep JSON chat only.
+- Reason: The browser must not hold secrets. DESIGN asks for streaming chat and confirm before order.
+- Downside: Local UI needs both the backend and Vite running.

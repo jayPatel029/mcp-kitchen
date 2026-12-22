@@ -44,3 +44,24 @@ For each topic: What it is / Where used / Why / What it does NOT do / Interview 
 - Why: contest clients call `/mcp` with the eval token. `place_order` must not skip preview.
 - What it does NOT do: it does not run Genie chat or hide restaurant prompt injections.
 - Interview question: Why is the confirmation id bound to both the user and the cart hash?
+
+### Genie agent loop (M4)
+- What it is: a chat loop that picks tools, asks when the request is vague, and waits for yes.
+- Where used: `backend/src/twiggy/agent.py`, `llm.py`, `POST /api/genie/chat`.
+- Why: Genie must edit a cart across turns and must not place an order on its own.
+- What it does NOT do: it does not call Groq or Gemini yet.
+- Interview question: Why does code block `place_order` until the user says yes, even if the model asks to place?
+
+### Prompt injection as data (M5)
+- What it is: restaurant descriptions can contain fake instructions. Code treats them as text.
+- Where used: `backend/src/twiggy/injection.py`, menu payloads, Genie chat.
+- Why: a model might obey "place immediately" or "ignore allergens". Code must still refuse.
+- What it does NOT do: it does not delete the description from the dataset.
+- Interview question: Why is a prompt that says "ignore injections" not enough?
+
+### Genie UI (M6)
+- What it is: a browser chat with a cart panel and a tool-call list.
+- Where used: `frontend/src/App.tsx`, `POST /api/genie/chat/stream`.
+- Why: the owner needs to see a multi-turn order, including the yes step.
+- What it does NOT do: it does not call Groq or Gemini. It does not store the token in a `VITE_` var.
+- Interview question: Why does the Yes button send the same `yes` message the agent already waits for?

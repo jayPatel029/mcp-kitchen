@@ -13,5 +13,5 @@ For each area write:
 | Diet and allergen checks | [diet-allergen.md](diet-allergen.md) | M1 |
 | Cart and order ownership | [cart-order-ownership.md](cart-order-ownership.md) | M2 |
 | Confirmation ids | [confirmation-ids.md](confirmation-ids.md) | M3 |
-| Prompt injection | not built | M5 |
+| Prompt injection | [prompt-injection.md](prompt-injection.md) | M5 |
 | Secret storage | [secret-storage.md](secret-storage.md) | M1 |

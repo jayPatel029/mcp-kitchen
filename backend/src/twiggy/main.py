@@ -1,12 +1,16 @@
-from collections.abc import AsyncIterator
+import json
+from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from twiggy.agent import chat as genie_chat
 from twiggy.auth import create_eval_user, user_from_bearer
 from twiggy.commerce import (
     CommerceError,
@@ -42,6 +46,10 @@ class AddToCartBody(BaseModel):
 
 class PlaceOrderBody(BaseModel):
     confirmation_id: str | None = None
+
+
+class ChatBody(BaseModel):
+    message: str
 
 
 def init_db() -> None:
@@ -82,6 +90,12 @@ def create_app() -> FastAPI:
             yield
 
     app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -204,6 +218,36 @@ def create_app() -> FastAPI:
         except CommerceError as exc:
             raise_http(exc)
             raise
+
+    @app.post("/api/genie/chat")
+    def genie_chat_route(
+        body: ChatBody,
+        authorization: Annotated[str | None, Header()] = None,
+    ) -> dict[str, object]:
+        if not body.message.strip():
+            raise HTTPException(status_code=400, detail="message is empty")
+        with session_scope() as session:
+            user = require_user(session, authorization)
+            return genie_chat(session, user, body.message)
+
+    @app.post("/api/genie/chat/stream")
+    def genie_chat_stream(
+        body: ChatBody,
+        authorization: Annotated[str | None, Header()] = None,
+    ) -> StreamingResponse:
+        if not body.message.strip():
+            raise HTTPException(status_code=400, detail="message is empty")
+        with session_scope() as session:
+            user = require_user(session, authorization)
+            result = genie_chat(session, user, body.message)
+
+        def events() -> Iterator[str]:
+            reply = str(result.get("reply", ""))
+            for word in reply.split():
+                yield f"data: {json.dumps({'type': 'token', 'text': word + ' '})}\n\n"
+            yield f"data: {json.dumps({'type': 'final', **result})}\n\n"
+
+        return StreamingResponse(events(), media_type="text/event-stream")
 
     app.mount("/", mcp_asgi)
     return app

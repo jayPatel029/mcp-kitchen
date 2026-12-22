@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from twiggy.confirm import ConfirmationError, consume_confirmation, create_confirmation
 from twiggy.diet import allergen_conflict, dish_allowed_for_diet
+from twiggy.injection import as_data
 from twiggy.models import CartItem, Dish, Order, OrderItem, Restaurant, User
 from twiggy.orders import status_at, utc_now
 from twiggy.search import search_restaurants
@@ -90,7 +91,7 @@ def get_menu(session: Session, restaurant_id: str) -> dict[str, object]:
     dishes = session.scalars(
         select(Dish).where(Dish.restaurant_id == restaurant_id).order_by(Dish.id)
     ).all()
-    return {
+    payload = {
         "restaurant_id": restaurant.id,
         "is_open": restaurant.is_open,
         "dishes": [
@@ -107,6 +108,8 @@ def get_menu(session: Session, restaurant_id: str) -> dict[str, object]:
             for dish in dishes
         ],
     }
+    payload.update(as_data(restaurant.description))
+    return payload
 
 
 def add_to_cart(session: Session, user: User, dish_id: str, quantity: int) -> dict[str, object]:
